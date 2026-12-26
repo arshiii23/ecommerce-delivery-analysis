@@ -3,7 +3,7 @@
 How are late deliveries linked to review scores? An analysis of the Olist Brazilian e-commerce dataset using SQL, Python and Power BI.
 
 ## Dashboard
-![Delivery dashboard](dashboard.png)
+<img width="1120" height="738" alt="image" src="https://github.com/user-attachments/assets/96ac0f2d-2f5c-4f33-a7e6-51422fc6b280" />
 
 ## Key Findings
 - 6.77% of 96,470 delivered orders arrived after the estimated date
