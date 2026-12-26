@@ -1,9 +1,10 @@
 # E-commerce Delivery and Customer Satisfaction Analysis
 
-How are late deliveries linked to review scores? An analysis of the Olist Brazilian e-commerce dataset using SQL, Python and Power BI.
+How are late deliveries linked to review scores? An analysis of the Olist Brazilian e-commerce dataset (2016 to 2018) using SQL, Python and Power BI.
 
 ## Dashboard
-<img width="1120" height="738" alt="image" src="https://github.com/user-attachments/assets/96ac0f2d-2f5c-4f33-a7e6-51422fc6b280" />
+![Uploading image.png…]()
+
 
 ## Key Findings
 - 6.77% of 96,470 delivered orders arrived after the estimated date
@@ -19,22 +20,38 @@ How are late deliveries linked to review scores? An analysis of the Olist Brazil
 | 4-7 days late | 1,748 | 2.11 | 67.56% |
 | 8+ days late | 2,781 | 1.70 | 79.18% |
 
+## Statistical Test
+A Mann-Whitney U test compared review scores for 6,381 late and 89,443 on-time orders. The difference was statistically significant (p < 0.001), with a large effect (rank-biserial correlation of -0.638).
+
 ## Recommendation
 Check delivery estimates and courier performance in high-delay states such as MA, CE, BA and RJ, and notify customers early when an order is likely to be late. These actions have not been tested.
 
 ## Limitations
 - Shows an association, not proof that delays cause low scores
 - Orders without reviews are left out of score comparisons
+- The data is historical and may not reflect current performance
 
 ## Tools
-Python, SQL (SQLite), Pandas, Power BI
+Python, SQL (SQLite), Pandas, SciPy, Power BI
+
+## Project Files
+- `main.py`: builds the SQLite database
+- `analysis.py`: ranks states by late delivery rate
+- `queries.sql`: the main SQL analysis queries
+- `export.py`: prepares data for the dashboard and test
+- `stats.py`: runs the statistical test
 
 ## How to Run
 1. Download the [dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and put the CSV files in a `data` folder
-2. `pip install pandas`
-3. `python main.py` to build the database
-4. `python analysis.py` to see the state ranking (all queries are in `queries.sql`)
-5. `python export.py` to create the dashboard data
+2. `pip install pandas scipy`
+3. `python main.py`
+4. `python analysis.py`
+5. `python export.py`
+6. `python stats.py`
+
+## Next Steps
+- Predict late deliveries using information known at the time of order
+- Build a Streamlit app for the results
 
 ## Data Credit
 Olist, shared on Kaggle under CC BY-NC-SA 4.0.
